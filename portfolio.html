@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alina Morozova — UI/UX Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a1a;
+      --gray: #6b7280;
+      --light-gray: #f5f5f5;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    /* ─── Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      padding-top: 64px;
+    }
+
+    .hero-inner { max-width: 720px; }
+
+    .hero-tag {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span { font-weight: 600; }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 480px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.75; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border: 1px solid var(--black);
+      margin-left: 16px;
+    }
+
+    .btn-outline:hover { background: var(--black); color: var(--white); opacity: 1; }
+
+    /* ─── Section Base ─── */
+    section { padding: 120px 5%; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300;
+      letter-spacing: -1px;
+      margin-bottom: 64px;
+    }
+
+    .section-title span { font-weight: 600; }
+
+    /* ─── Portfolio ─── */
+    #portfolio { background: var(--light-gray); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2px;
+    }
+
+    .project-card {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--gray);
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-placeholder { transform: scale(1.04); }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0.88);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover .project-overlay { opacity: 1; }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .project-card:nth-child(1) .project-placeholder { background: #e8e4df; }
+    .project-card:nth-child(2) .project-placeholder { background: #dfe4e8; }
+    .project-card:nth-child(3) .project-placeholder { background: #e8dfdf; }
+    .project-card:nth-child(4) .project-placeholder { background: #dfe8e4; }
+    .project-card:nth-child(5) .project-placeholder { background: #e4dfe8; }
+    .project-card:nth-child(6) .project-placeholder { background: #e8e8df; }
+
+    /* ─── About ─── */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-photo {
+      aspect-ratio: 3/4;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .skills-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      margin-top: 40px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--black);
+    }
+
+    /* ─── Contact ─── */
+    #contact { background: var(--black); }
+    #contact .section-label { color: rgba(255,255,255,0.4); }
+    #contact .section-title { color: var(--white); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-info p {
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--white); }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: rgba(255,255,255,0.4); }
+
+    .form-group textarea { height: 120px; resize: none; }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-light:hover { opacity: 0.85; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    /* ─── Animations ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Alina Morozova</a>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Работы</a></li>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-tag fade-up">UI/UX Designer · Доступна для проектов</p>
+      <h1 class="hero-title fade-up">Создаю<br><span>интерфейсы,</span><br>которые работают</h1>
+      <p class="hero-desc fade-up">
+        Я дизайнер с фокусом на цифровых продуктах — от исследования пользователей до готового UI. Люблю системный подход и детали, которые замечают только лучшие.
+      </p>
+      <div class="fade-up">
+        <a href="#portfolio" class="btn">Посмотреть работы</a>
+        <a href="#contact" class="btn btn-outline">Написать мне</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <p class="section-label fade-up">Портфолио</p>
+    <h2 class="section-title fade-up">Избранные <span>проекты</span></h2>
+    <div class="portfolio-grid">
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">Mobile App · 2024</span>
+          <h3 class="project-name">Финтех-приложение</h3>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">Web · 2024</span>
+          <h3 class="project-name">SaaS-дашборд</h3>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">E-commerce · 2023</span>
+          <h3 class="project-name">Интернет-магазин</h3>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">Branding · 2023</span>
+          <h3 class="project-name">Редизайн бренда</h3>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">Design System · 2023</span>
+          <h3 class="project-name">UI Kit для стартапа</h3>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-placeholder">Изображение проекта</div>
+        <div class="project-overlay">
+          <span class="project-tag">Mobile · 2022</span>
+          <h3 class="project-name">Приложение для фитнеса</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label fade-up">Обо мне</p>
+    <h2 class="section-title fade-up">Кто я <span>такая</span></h2>
+    <div class="about-inner">
+      <div class="about-photo fade-up">
+        <span>Фото</span>
+      </div>
+      <div class="about-text fade-up">
+        <p>
+          Привет! Я Алина — UI/UX дизайнер с 5-летним опытом создания цифровых продуктов. Работала с командами от стартапов до крупных компаний, помогая им строить продукты, которыми люди хотят пользоваться.
+        </p>
+        <p>
+          Мой процесс начинается с исследования: изучаю пользователей, их потребности и контекст. Только после этого перехожу к решениям — прототипам, тестированию и финальному UI. Считаю, что хороший дизайн незаметен, но ощутим.
+        </p>
+        <p>
+          Сейчас ищу интересные проекты, где дизайн влияет на реальный продукт. Открыта к фриланс-заказам и фулл-тайм предложениям.
+        </p>
+        <div class="skills-title">Инструменты и навыки</div>
+        <div class="skills-list">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Prototyping</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">Design Systems</span>
+          <span class="skill-tag">Usability Testing</span>
+          <span class="skill-tag">Adobe XD</span>
+          <span class="skill-tag">Sketch</span>
+          <span class="skill-tag">Framer</span>
+          <span class="skill-tag">HTML / CSS basics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label fade-up">Контакты</p>
+    <h2 class="section-title fade-up">Давайте <span>работать</span> вместе</h2>
+    <div class="contact-inner">
+      <div class="contact-info fade-up">
+        <p>
+          Если у вас есть проект, идея или вы просто хотите поговорить о дизайне — пишите. Обычно отвечаю в течение 24 часов.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:alina@example.com" class="contact-link">
+            <span class="contact-link-icon">@</span>
+            alina@example.com
+          </a>
+          <a href="https://behance.net" target="_blank" class="contact-link">
+            <span class="contact-link-icon">Be</span>
+            Behance
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            LinkedIn
+          </a>
+          <a href="https://t.me" target="_blank" class="contact-link">
+            <span class="contact-link-icon">tg</span>
+            Telegram
+          </a>
+        </div>
+      </div>
+      <form class="contact-form fade-up" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <input type="text" placeholder="Ваше имя" required />
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Расскажите о вашем проекте..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-light">Отправить сообщение</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Alina Morozova. Все права защищены.</p>
+    <p>Designed with care ♥</p>
+  </footer>
+
+  <script>
+    // Fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Stagger portfolio cards
+    document.querySelectorAll('.portfolio-grid .project-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 70}ms`;
+    });
+
+    // Form submit feedback
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Отправлено ✓';
+      btn.style.opacity = '0.6';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Отправить сообщение';
+        btn.style.opacity = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
